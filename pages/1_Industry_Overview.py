@@ -17,10 +17,11 @@ df = companies_by_industry(con)
 if ind != "All":
     df = df[df["industry"] == ind]
 
-st.subheader("Companies researched")
+st.subheader("Candidate companies")
+st.caption("Candidate profiles imported from the workbook. These counts are not completed research.")
 st.dataframe(df, use_container_width=True)
 if not df.empty:
-    fig = px.bar(df, x="industry", y="n_companies", title="Companies by industry")
+    fig = px.bar(df, x="industry", y="n_companies", title="Candidate companies by industry")
     st.plotly_chart(fig, use_container_width=True)
 
 st.subheader("Actual vs estimated cost coverage")
